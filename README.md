@@ -3,7 +3,7 @@
 A complete school website with an admin dashboard, built as a practice
 project for a fictional school in Rangpur, Bangladesh.
 
-**Live demo:** https://green-valley-school-sepia.vercel.app/
+**Live demo:** https://gv-school.vercel.app/
 
 ## Features
 
