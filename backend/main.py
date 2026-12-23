@@ -1,3 +1,4 @@
+import os
 from fastapi import FastAPI
 from sqlalchemy import text
 
@@ -27,11 +28,17 @@ from schemas import (
 
 Base.metadata.create_all(bind=engine)
 
+frontend_url = os.getenv("FRONTEND_URL")
+allowed_origins = ["http://localhost:3000"]
+
+if frontend_url:
+    allowed_origins.append(frontend_url)
+
 app = FastAPI(title="Green Valley School API")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
