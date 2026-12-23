@@ -32,7 +32,7 @@ frontend_url = os.getenv("FRONTEND_URL")
 allowed_origins = ["http://localhost:3000"]
 
 if frontend_url:
-    allowed_origins.append(frontend_url)
+    allowed_origins.extend(origin.strip() for origin in frontend_url.split(",") if origin.strip())
 
 app = FastAPI(title="Green Valley School API")
 
